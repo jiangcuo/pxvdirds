@@ -702,9 +702,15 @@ rdpClientConProcessMsgVersion(rdpPtr dev, rdpClientCon *clientCon,
 static void
 rdpClientConAllocateSharedMemory(rdpClientCon *clientCon, int bytes)
 {
-    void *shmemptr;
-    int shmemfd;
+    void *shmemptr = NULL;
+    int shmemfd = -1;
 
+    if (bytes <= 0)
+    {
+        LLOGLN(0, ("rdpClientConAllocateSharedMemory: skipping zero/negative bytes %d",
+               bytes));
+        return;
+    }
     if (clientCon->shmemptr != NULL && clientCon->shmem_bytes == bytes)
     {
         LLOGLN(0, ("rdpClientConAllocateSharedMemory: reusing shmemfd %d",
@@ -724,6 +730,7 @@ rdpClientConAllocateSharedMemory(rdpClientCon *clientCon, int bytes)
     {
         LLOGLN(0, ("rdpClientConAllocateSharedMemory: g_alloc_shm_map_fd "
                "failed"));
+        return;
     }
     clientCon->shmemptr = shmemptr;
     clientCon->shmemfd = shmemfd;
