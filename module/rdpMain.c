@@ -53,6 +53,13 @@ rdp module main
 #define LLOGLN(_level, _args) \
     do { if (_level < LOG_LEVEL) { ErrorF _args ; ErrorF("\n"); } } while (0)
 
+/* set by the build script: short commit id, "-dirty" if the tree was modified */
+#if !defined(PXVDIRDS_GIT_REV)
+#define PXVDIRDS_GIT_REV unknown
+#endif
+#define PXV_STR1(_x) #_x
+#define PXV_STR(_x) PXV_STR1(_x)
+
 static Bool g_initialised = FALSE;
 
 /*****************************************************************************/
@@ -60,7 +67,9 @@ static pointer
 xorgxrdpSetup(pointer Module, pointer Options,
               int *ErrorMajor, int *ErrorMinor)
 {
-    LLOGLN(0, ("xorgxrdpSetup:"));
+    LLOGLN(0, ("xorgxrdpSetup: pxvdirds %s git %s abi-%d", PACKAGE_VERSION,
+               PXV_STR(PXVDIRDS_GIT_REV),
+               (int) GET_ABI_MAJOR(ABI_VIDEODRV_VERSION)));
     if (!g_initialised)
     {
         g_initialised = TRUE;
