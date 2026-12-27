@@ -905,15 +905,40 @@ rdpClientConResizeAllMemoryAreas(rdpPtr dev, rdpClientCon *clientCon)
     }
 }
 
+static int
+rdpClampRefreshHz(int hz)
+{
+    if (hz < PXVDIRDS_MIN_REFRESH_HZ)
+    {
+        return PXVDIRDS_MIN_REFRESH_HZ;
+    }
+    if (hz > PXVDIRDS_MAX_REFRESH_HZ)
+    {
+        return PXVDIRDS_MAX_REFRESH_HZ;
+    }
+    return hz;
+}
+
 /******************************************************************************/
 static int
 rdpClientConProcessMonitorUpdateMsg(rdpPtr dev, rdpClientCon *clientCon,
                                     int width, int height, int num_monitors,
+                                    int refresh_rate,
                                     struct monitor_info monitors[])
 {
     int i;
-    LLOGLN(0, ("rdpClientConProcessMonitorUpdateMsg: (%dx%d) #%d",
-           width, height, num_monitors));
+
+    if (refresh_rate > 0)
+    {
+        dev->refresh_rate = rdpClampRefreshHz(refresh_rate);
+    }
+    else if (dev->refresh_rate <= 0)
+    {
+        dev->refresh_rate = PXVDIRDS_DEFAULT_REFRESH_HZ;
+    }
+
+    LLOGLN(0, ("rdpClientConProcessMonitorUpdateMsg: (%dx%d) #%d @ %dHz",
+           width, height, num_monitors, dev->refresh_rate));
 
 
     // Update the client_info we have
@@ -996,7 +1021,7 @@ rdpClientConProcessMsgClientInput(rdpPtr dev, rdpClientCon *clientCon)
             in_uint8a(s, monitors, param3 * sizeof(monitors[0]));
 
             rdpClientConProcessMonitorUpdateMsg(dev, clientCon,
-                                                param1, param2, param3,
+                                                param1, param2, param3, param4,
                                                 monitors);
         }
         else

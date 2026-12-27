@@ -411,20 +411,38 @@ rdpRRAddOutput(rdpPtr dev, const char *aname)
 static int
 rdpRRConnectOutput(RROutputPtr output, RRCrtcPtr crtc,
                    int x, int y, int width, int height,
-                   int mmwidth, int mmheight)
+                   int mmwidth, int mmheight, int vfreq)
 {
     RRModePtr mode;
     xRRModeInfo modeInfo = {0};
     char name[64];
-    const int vfreq = 50;
+    uint64_t dot_clock;
 
-    LLOGLN(0, ("rdpRRConnectOutput:"));
-    sprintf (name, "%dx%d", width, height);
+    if (vfreq <= 0)
+    {
+        vfreq = PXVDIRDS_DEFAULT_REFRESH_HZ;
+    }
+    else if (vfreq < PXVDIRDS_MIN_REFRESH_HZ)
+    {
+        vfreq = PXVDIRDS_MIN_REFRESH_HZ;
+    }
+    else if (vfreq > PXVDIRDS_MAX_REFRESH_HZ)
+    {
+        vfreq = PXVDIRDS_MAX_REFRESH_HZ;
+    }
+
+    LLOGLN(0, ("rdpRRConnectOutput: %dx%d @ %dHz", width, height, vfreq));
+    snprintf(name, sizeof(name), "%dx%d", width, height);
     modeInfo.width = width;
     modeInfo.height = height;
     modeInfo.hTotal = width;
     modeInfo.vTotal = height;
-    modeInfo.dotClock = vfreq * width * height;
+    dot_clock = (uint64_t) vfreq * (uint64_t) width * (uint64_t) height;
+    if (dot_clock > 0xffffffffULL)
+    {
+        dot_clock = 0xffffffffULL;
+    }
+    modeInfo.dotClock = (CARD32) dot_clock;
     modeInfo.nameLength = strlen(name);
     mode = RRModeGet(&modeInfo, name);
     if (mode == 0)
@@ -525,6 +543,7 @@ rdpRRSetRdpOutputs(rdpPtr dev)
     int height;
     int mmwidth;
     int mmheight;
+    int vfreq = (dev->refresh_rate > 0) ? dev->refresh_rate : PXVDIRDS_DEFAULT_REFRESH_HZ;
     int rv = 0;
 
     pRRScrPriv = rrGetScrPriv(dev->pScreen);
@@ -564,7 +583,7 @@ rdpRRSetRdpOutputs(rdpPtr dev)
         rv = rdpRRConnectOutput(pRRScrPriv->outputs[0],
                                 pRRScrPriv->crtcs[0],
                                 left, top, width, height,
-                                mmwidth, mmheight);
+                                mmwidth, mmheight, vfreq);
         index = 1;
     }
     else
@@ -583,7 +602,7 @@ rdpRRSetRdpOutputs(rdpPtr dev)
             rv = rdpRRConnectOutput(pRRScrPriv->outputs[index],
                                     pRRScrPriv->crtcs[index],
                                     left, top, width, height,
-                                    mmwidth, mmheight);
+                                    mmwidth, mmheight, vfreq);
             if ((rv == 0) && (dev->minfo[index].is_primary))
             {
                 RRSetPrimaryOutput(pRRScrPriv, pRRScrPriv->outputs[index]);

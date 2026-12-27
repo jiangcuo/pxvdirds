@@ -306,6 +306,7 @@ struct _rdpRec
     struct monitor_info minfo[16]; /* client monitor data */
     int doMultimon;
     int monitorCount;
+    int refresh_rate; /* RandR refresh rate in Hz (0 => default 60 Hz) */
     /* glamor */
     Bool glamor;
     PixmapPtr screenSwPixmap;
@@ -316,6 +317,10 @@ struct _rdpRec
     void *egl;
     DamagePtr damage;
 };
+#define PXVDIRDS_DEFAULT_REFRESH_HZ 60
+#define PXVDIRDS_MIN_REFRESH_HZ     24
+#define PXVDIRDS_MAX_REFRESH_HZ     500
+
 typedef struct _rdpRec rdpRec;
 typedef struct _rdpRec * rdpPtr;
 #define XRDPPTR(_p) ((rdpPtr)((_p)->driverPrivate))
