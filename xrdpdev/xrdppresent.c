@@ -60,7 +60,15 @@ rdpPresentGetState(ScreenPtr pScreen)
 static inline int
 rdpPresentTargetHz(ScreenPtr pScreen)
 {
-    rdpPtr dev = rdpGetDevFromScreen(pScreen);
+    ScrnInfoPtr pScrn;
+    rdpPtr dev;
+
+    if (pScreen == NULL)
+    {
+        return PXVDIRDS_DEFAULT_REFRESH_HZ;
+    }
+    pScrn = xf86Screens[pScreen->myNum];
+    dev = (pScrn != NULL) ? XRDPPTR(pScrn) : NULL;
     if (dev != NULL && dev->refresh_rate > 0)
     {
         return rdpClampRefreshHz(dev->refresh_rate);
@@ -147,8 +155,9 @@ rdpPresentArmTimer(rdpPresentState *state)
         target_ms = GetTimeInMillis() + delta_ms;
     }
 
+    /* Avoid TimerForceOld so queue_vblank never re-enters present_event_notify synchronously. */
     state->timer = TimerSet(state->timer,
-                            TimerAbsolute | TimerForceOld,
+                            TimerAbsolute,
                             target_ms,
                             rdpPresentTimerCallback,
                             state);
@@ -278,6 +287,12 @@ rdpPresentGetUstMsc(RRCrtcPtr crtc, uint64_t *ust, uint64_t *msc)
     return Success;
 }
 
+/*
+ * Note on return type/value: Xorg's present.h typedef declares this callback
+ * returning `Bool` (which is `int`), but present_scmd.c checks `!= Success` (0)
+ * just like xf86-video-modesetting's ms_present_queue_vblank(). Returning
+ * TRUE (1) would be misinterpreted as BadRequest and fire immediately.
+ */
 static Bool
 rdpPresentQueueVblank(RRCrtcPtr crtc, uint64_t event_id, uint64_t msc)
 {
@@ -290,12 +305,12 @@ rdpPresentQueueVblank(RRCrtcPtr crtc, uint64_t event_id, uint64_t msc)
 
     if (crtc == NULL || crtc->pScreen == NULL)
     {
-        return FALSE;
+        return BadMatch;
     }
     state = rdpPresentGetState(crtc->pScreen);
     if (state == NULL)
     {
-        return FALSE;
+        return BadMatch;
     }
 
     rdpPresentSyncClock(state, &cur_ust, &cur_msc);
@@ -313,7 +328,7 @@ rdpPresentQueueVblank(RRCrtcPtr crtc, uint64_t event_id, uint64_t msc)
     entry = (rdpPresentVblank *) calloc(1, sizeof(rdpPresentVblank));
     if (entry == NULL)
     {
-        return FALSE;
+        return BadAlloc;
     }
     entry->event_id = event_id;
     entry->target_msc = msc;
@@ -322,7 +337,7 @@ rdpPresentQueueVblank(RRCrtcPtr crtc, uint64_t event_id, uint64_t msc)
     state->pending = entry;
 
     rdpPresentArmTimer(state);
-    return TRUE;
+    return Success;
 }
 
 static void
