@@ -10,13 +10,13 @@ LIB_SEARCH_PATH =
 if WITH_SIMD_AMD64
 EXTRA_FLAGS += -DSIMD_USE_ACCEL=1
 SUBDIRS += amd64
-ASMLIB += amd64/libxorgxrdp-asm.la
+ASMLIB += amd64/libpxvdirdscore-asm.la
 endif
 
 if WITH_SIMD_X86
 EXTRA_FLAGS += -DSIMD_USE_ACCEL=1
 SUBDIRS += x86
-ASMLIB += x86/libxorgxrdp-asm.la
+ASMLIB += x86/libpxvdirdscore-asm.la
 endif
 
 if WITH_GLAMOR
@@ -82,13 +82,13 @@ noinst_HEADERS = \
   wyhash.h \
   $(EXTRA_HEADERS)
 
-libxorgxrdp_la_LTLIBRARIES = libxorgxrdp.la
+libpxvdirdscore_la_LTLIBRARIES = libpxvdirdscore.la
 
-libxorgxrdp_la_LDFLAGS = -module -avoid-version $(LIB_SEARCH_PATH)
+libpxvdirdscore_la_LDFLAGS = -module -avoid-version $(LIB_SEARCH_PATH)
 
-libxorgxrdp_ladir = $(moduledir)
+libpxvdirdscore_ladir = $(moduledir)
 
-libxorgxrdp_la_SOURCES = rdpDraw.c rdpPri.c rdpGC.c rdpFillSpans.c \
+libpxvdirdscore_la_SOURCES = rdpDraw.c rdpPri.c rdpGC.c rdpFillSpans.c \
 rdpSetSpans.c rdpPutImage.c rdpCopyArea.c rdpCopyPlane.c rdpPolyPoint.c \
 rdpPolylines.c rdpPolySegment.c rdpPolyRectangle.c rdpPolyArc.c \
 rdpFillPolygon.c rdpPolyFillRect.c rdpPolyFillArc.c rdpPolyText8.c \
@@ -98,4 +98,4 @@ rdpMisc.c rdpReg.c rdpComposite.c rdpGlyphs.c rdpPixmap.c rdpInput.c \
 rdpClientCon.c rdpCapture.c rdpTrapezoids.c rdpTriangles.c \
 rdpCompositeRects.c rdpXv.c rdpSimd.c $(EXTRA_SOURCES)
 
-libxorgxrdp_la_LIBADD = $(ASMLIB) $(EGLLIB)
+libpxvdirdscore_la_LIBADD = $(ASMLIB) $(EGLLIB)

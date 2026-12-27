@@ -107,7 +107,7 @@ static XF86ModuleVersionInfo RDPVersRec =
     { 0, 0, 0, 0 }
 };
 
-_X_EXPORT XF86ModuleData xorgxrdpModuleData =
+_X_EXPORT XF86ModuleData pxvdirdscoreModuleData =
 {
     &RDPVersRec,
     xorgxrdpSetup,

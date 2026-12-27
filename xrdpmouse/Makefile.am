@@ -8,12 +8,12 @@ AM_CFLAGS = \
   -DPACKAGE_VERSION_PATCHLEVEL=@package_version_patchlevel@ \
   -I$(top_srcdir)/module
 
-xrdpmouse_drv_la_LTLIBRARIES = xrdpmouse_drv.la
+pxvdirdsmouse_drv_la_LTLIBRARIES = pxvdirdsmouse_drv.la
 
-xrdpmouse_drv_la_LDFLAGS = -module -avoid-version
+pxvdirdsmouse_drv_la_LDFLAGS = -module -avoid-version
 
-xrdpmouse_drv_ladir = $(moduledir)/input
+pxvdirdsmouse_drv_ladir = $(moduledir)/input
 
-xrdpmouse_drv_la_SOURCES = rdpMouse.c
+pxvdirdsmouse_drv_la_SOURCES = rdpMouse.c
 
-xrdpmouse_drv_la_LIBADD =
+pxvdirdsmouse_drv_la_LIBADD =

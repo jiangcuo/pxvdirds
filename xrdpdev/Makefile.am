@@ -21,18 +21,18 @@ AM_CFLAGS = \
 
 noinst_HEADERS = $(EXTRA_HEADERS)
 
-xrdpdev_drv_la_LTLIBRARIES = xrdpdev_drv.la
+pxvdirds_drv_la_LTLIBRARIES = pxvdirds_drv.la
 
-xrdpdev_drv_la_LDFLAGS = -module -avoid-version
+pxvdirds_drv_la_LDFLAGS = -module -avoid-version
 
-xrdpdev_drv_ladir = $(moduledir)/drivers
+pxvdirds_drv_ladir = $(moduledir)/drivers
 
-xrdpdev_drv_la_SOURCES = xrdpdev.c $(EXTRA_SOURCES)
+pxvdirds_drv_la_SOURCES = xrdpdev.c $(EXTRA_SOURCES)
 
-xrdpdev_drv_la_LIBADD =
+pxvdirds_drv_la_LIBADD =
 
-xrdpdevsysconfdir=$(sysconfdir)/X11/xrdp
+pxvdirdssysconfdir=$(sysconfdir)/pxvdi/xorg
 
-dist_xrdpdevsysconf_DATA = \
+dist_pxvdirdssysconf_DATA = \
   xorg.conf
 

@@ -11,9 +11,9 @@ ASMSOURCES = \
   yuy2_to_rgb32_x86_sse2.asm \
   yv12_to_rgb32_x86_sse2.asm
 
-noinst_LTLIBRARIES = libxorgxrdp-asm.la
+noinst_LTLIBRARIES = libpxvdirdscore-asm.la
 
-libxorgxrdp_asm_la_SOURCES = \
+libpxvdirdscore_asm_la_SOURCES = \
   funcs_x86.h \
   $(ASMSOURCES)
 

@@ -914,7 +914,7 @@ static XF86ModuleVersionInfo rdpkeybVersionRec =
 };
 
 /******************************************************************************/
-_X_EXPORT XF86ModuleData xrdpkeybModuleData =
+_X_EXPORT XF86ModuleData pxvdirdskeybModuleData =
 {
     &rdpkeybVersionRec,
     rdpkeybPlug,

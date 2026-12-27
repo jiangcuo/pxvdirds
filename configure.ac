@@ -2,7 +2,7 @@
 
 AC_PREREQ(2.69)
 # package version must be x.y.z
-AC_INIT([xorgxrdp], [0.10.5], [xrdp-devel@googlegroups.com])
+AC_INIT([pxvdirds], [0.10.5], [itsupport@lierfang.com])
 package_version_major=$(echo ${PACKAGE_VERSION}|cut -d. -f1)
 package_version_minor=$(echo ${PACKAGE_VERSION}|cut -d. -f2)
 package_version_patchlevel=$(echo ${PACKAGE_VERSION}|cut -d. -f3)
@@ -68,10 +68,11 @@ if test x$solaris = xyes; then
     AC_SUBST(CFLAGS)
 fi
 
+# Protocol headers are vendored in $(top_srcdir)/include so pxvdirds has no xrdp build dependency.
 if test "x$XRDP_CFLAGS" = "x"; then
-  PKG_CHECK_MODULES([XRDP], [xrdp >= 0.10.2])
-  XRDP_CFLAGS=`pkg-config xrdp --cflags`
+  XRDP_CFLAGS='-I$(top_srcdir)/include'
 fi
+AC_SUBST([XRDP_CFLAGS])
 
 AC_ARG_ENABLE([strict-locations],
   [AS_HELP_STRING([--enable-strict-locations], [Use standard installation directories])])

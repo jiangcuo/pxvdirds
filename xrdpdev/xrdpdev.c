@@ -1047,7 +1047,7 @@ static void
 rdpIdentify(int flags)
 {
     LLOGLN(0, ("rdpIdentify:"));
-    xf86PrintChipsets(XRDP_DRIVER_NAME, "driver for xrdp", g_Chipsets);
+    xf86PrintChipsets(XRDP_DRIVER_NAME, "driver for pxvdirds", g_Chipsets);
 }
 
 /*****************************************************************************/
@@ -1092,7 +1092,7 @@ xrdpdevTearDown(pointer Module)
 }
 
 /* <drivername>ModuleData */
-_X_EXPORT XF86ModuleData xrdpdevModuleData =
+_X_EXPORT XF86ModuleData pxvdirdsModuleData =
 {
     &g_VersRec,
     xrdpdevSetup,

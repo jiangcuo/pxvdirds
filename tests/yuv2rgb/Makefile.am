@@ -2,12 +2,12 @@ AM_CFLAGS =
 
 if WITH_SIMD_AMD64
 AM_CFLAGS += -DUSE_SIMD_AMD64
-ASMLIB = $(top_builddir)/module/amd64/libxorgxrdp-asm.la
+ASMLIB = $(top_builddir)/module/amd64/libpxvdirdscore-asm.la
 endif
 
 if WITH_SIMD_X86
 AM_CFLAGS += -DUSE_SIMD_X86
-ASMLIB = $(top_builddir)/module/x86/libxorgxrdp-asm.la
+ASMLIB = $(top_builddir)/module/x86/libpxvdirdscore-asm.la
 endif
 
 check_PROGRAMS = yuv2rgb_speed

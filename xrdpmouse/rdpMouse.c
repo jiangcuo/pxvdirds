@@ -464,7 +464,7 @@ static XF86ModuleVersionInfo rdpmouseVersionRec =
 };
 
 /******************************************************************************/
-_X_EXPORT XF86ModuleData xrdpmouseModuleData =
+_X_EXPORT XF86ModuleData pxvdirdsmouseModuleData =
 {
     &rdpmouseVersionRec,
     rdpmousePlug,
