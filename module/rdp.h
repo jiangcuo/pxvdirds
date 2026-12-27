@@ -321,6 +321,24 @@ struct _rdpRec
 #define PXVDIRDS_MIN_REFRESH_HZ     24
 #define PXVDIRDS_MAX_REFRESH_HZ     500
 
+static inline int
+rdpClampRefreshHz(int hz)
+{
+    if (hz <= 0)
+    {
+        return PXVDIRDS_DEFAULT_REFRESH_HZ;
+    }
+    if (hz < PXVDIRDS_MIN_REFRESH_HZ)
+    {
+        return PXVDIRDS_MIN_REFRESH_HZ;
+    }
+    if (hz > PXVDIRDS_MAX_REFRESH_HZ)
+    {
+        return PXVDIRDS_MAX_REFRESH_HZ;
+    }
+    return hz;
+}
+
 typedef struct _rdpRec rdpRec;
 typedef struct _rdpRec * rdpPtr;
 #define XRDPPTR(_p) ((rdpPtr)((_p)->driverPrivate))

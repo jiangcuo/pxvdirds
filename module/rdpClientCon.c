@@ -905,20 +905,6 @@ rdpClientConResizeAllMemoryAreas(rdpPtr dev, rdpClientCon *clientCon)
     }
 }
 
-static int
-rdpClampRefreshHz(int hz)
-{
-    if (hz < PXVDIRDS_MIN_REFRESH_HZ)
-    {
-        return PXVDIRDS_MIN_REFRESH_HZ;
-    }
-    if (hz > PXVDIRDS_MAX_REFRESH_HZ)
-    {
-        return PXVDIRDS_MAX_REFRESH_HZ;
-    }
-    return hz;
-}
-
 /******************************************************************************/
 static int
 rdpClientConProcessMonitorUpdateMsg(rdpPtr dev, rdpClientCon *clientCon,

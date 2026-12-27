@@ -19,7 +19,7 @@ AM_CFLAGS = \
   -I$(top_srcdir)/module \
   $(EXTRA_FLAGS)
 
-noinst_HEADERS = $(EXTRA_HEADERS)
+noinst_HEADERS = xrdppresent.h $(EXTRA_HEADERS)
 
 pxvdirds_drv_la_LTLIBRARIES = pxvdirds_drv.la
 
@@ -27,7 +27,7 @@ pxvdirds_drv_la_LDFLAGS = -module -avoid-version
 
 pxvdirds_drv_ladir = $(moduledir)/drivers
 
-pxvdirds_drv_la_SOURCES = xrdpdev.c $(EXTRA_SOURCES)
+pxvdirds_drv_la_SOURCES = xrdpdev.c xrdppresent.c $(EXTRA_SOURCES)
 
 pxvdirds_drv_la_LIBADD =
 

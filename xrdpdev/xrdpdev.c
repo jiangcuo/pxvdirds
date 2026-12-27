@@ -61,6 +61,7 @@ This is the main driver file
 #include "rdpClientCon.h"
 #include "rdpXv.h"
 #include "rdpSimd.h"
+#include "xrdppresent.h"
 
 #if defined(XORGXRDP_GLAMOR)
 #include "xrdpdri2.h"
@@ -833,6 +834,11 @@ rdpScreenInit(ScreenPtr pScreen, int argc, char **argv)
 #if defined(XORGXRDP_GLAMOR)
         dev->egl = rdpEglCreate(pScreen);
 #endif
+    }
+
+    if (!rdpPresentInit(pScreen))
+    {
+        LLOGLN(0, ("rdpScreenInit: rdpPresentInit failed"));
     }
 
     LLOGLN(0, ("rdpScreenInit: out"));

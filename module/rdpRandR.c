@@ -418,18 +418,7 @@ rdpRRConnectOutput(RROutputPtr output, RRCrtcPtr crtc,
     char name[64];
     uint64_t dot_clock;
 
-    if (vfreq <= 0)
-    {
-        vfreq = PXVDIRDS_DEFAULT_REFRESH_HZ;
-    }
-    else if (vfreq < PXVDIRDS_MIN_REFRESH_HZ)
-    {
-        vfreq = PXVDIRDS_MIN_REFRESH_HZ;
-    }
-    else if (vfreq > PXVDIRDS_MAX_REFRESH_HZ)
-    {
-        vfreq = PXVDIRDS_MAX_REFRESH_HZ;
-    }
+    vfreq = rdpClampRefreshHz(vfreq);
 
     LLOGLN(0, ("rdpRRConnectOutput: %dx%d @ %dHz", width, height, vfreq));
     snprintf(name, sizeof(name), "%dx%d", width, height);
