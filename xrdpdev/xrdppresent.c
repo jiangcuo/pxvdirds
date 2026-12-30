@@ -24,6 +24,10 @@
 
 #include "rdp.h"
 #include "xrdppresent.h"
+#if defined(XORGXRDP_GLAMOR)
+#include <glamor.h>
+#include "xrdpdri3.h"
+#endif
 
 #if XORG_VERSION_CURRENT >= XORG_VERSION_NUMERIC(1, 18, 0, 0, 0)
 
@@ -390,7 +394,14 @@ rdpPresentAbortVblank(RRCrtcPtr crtc, uint64_t event_id, uint64_t msc)
 static void
 rdpPresentFlush(WindowPtr window)
 {
-    (void) window;
+#if defined(XORGXRDP_GLAMOR)
+    /* The client gets its buffer back right after this. Without implicit sync it
+       would draw the next frame into it before the GPU has copied this one. */
+    if (g_dri3_no_implicit_sync)
+    {
+        glamor_finish(window->drawable.pScreen);
+    }
+#endif
 }
 
 static Bool

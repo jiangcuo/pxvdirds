@@ -31,4 +31,7 @@ dri3
 int
 rdpDri3Init(ScreenPtr pScreen);
 
+/* the GPU driver does not order rendering of different processes to a shared buffer */
+extern int g_dri3_no_implicit_sync;
+
 #endif

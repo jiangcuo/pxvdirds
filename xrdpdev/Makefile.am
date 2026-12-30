@@ -2,12 +2,14 @@ EXTRA_DIST =
 EXTRA_FLAGS =
 EXTRA_SOURCES =
 EXTRA_HEADERS =
+EXTRA_LIBS =
 
 
 if WITH_GLAMOR
-EXTRA_FLAGS += $(LIBDRM_CFLAGS) -DXORGXRDP_GLAMOR -DGLAMOR_FOR_XORG
+EXTRA_FLAGS += $(LIBDRM_CFLAGS) $(XORG_SERVER_GBM_CFLAGS) $(XORG_SERVER_EPOXY_CFLAGS) -DXORGXRDP_GLAMOR -DGLAMOR_FOR_XORG
 EXTRA_SOURCES += xrdpdri2.c xrdpdri3.c
 EXTRA_HEADERS += xrdpdri2.h xrdpdri3.h
+EXTRA_LIBS += $(XORG_SERVER_GBM_LIBS) $(XORG_SERVER_EPOXY_LIBS)
 endif
 
 AM_CFLAGS = \
@@ -29,7 +31,7 @@ pxvdirds_drv_ladir = $(moduledir)/drivers
 
 pxvdirds_drv_la_SOURCES = xrdpdev.c xrdppresent.c $(EXTRA_SOURCES)
 
-pxvdirds_drv_la_LIBADD =
+pxvdirds_drv_la_LIBADD = $(EXTRA_LIBS)
 
 pxvdirdssysconfdir=$(sysconfdir)/pxvdi/xorg
 
