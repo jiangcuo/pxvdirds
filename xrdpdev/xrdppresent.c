@@ -213,6 +213,13 @@ rdpPresentTimerCallback(OsTimerPtr timer, CARD32 time, void *arg)
         uint64_t ev_id = ready_head->event_id;
         uint64_t notify_msc = (ready_head->target_msc > msc) ? ready_head->target_msc : msc;
         uint64_t notify_ust = (now > ust) ? now : ust;
+        /* Of several late frames only the last one belongs to the current refresh. If all
+           reported it, the client would aim its next frames at one refresh as well. */
+        if (ready_head->next != NULL)
+        {
+            notify_msc = ready_head->target_msc;
+            notify_ust = ready_head->target_ust;
+        }
         entry = ready_head;
         ready_head = ready_head->next;
         free(entry);
@@ -298,6 +305,7 @@ rdpPresentQueueVblank(RRCrtcPtr crtc, uint64_t event_id, uint64_t msc)
 {
     rdpPresentState *state;
     rdpPresentVblank *entry;
+    rdpPresentVblank **tail;
     uint64_t cur_ust = 0;
     uint64_t cur_msc = 0;
     uint64_t target_ust;
@@ -333,8 +341,15 @@ rdpPresentQueueVblank(RRCrtcPtr crtc, uint64_t event_id, uint64_t msc)
     entry->event_id = event_id;
     entry->target_msc = msc;
     entry->target_ust = target_ust;
-    entry->next = state->pending;
-    state->pending = entry;
+    /* Several entries can come due in one timer callback, so keep them in MSC order;
+       otherwise the last frame shown is an old one. Of two frames for the same MSC
+       only the newer is shown; report it first, or the client counts both, aims its
+       next two frames at one MSC again and stays at half the refresh rate. */
+    for (tail = &state->pending; *tail != NULL && (*tail)->target_msc < msc; tail = &(*tail)->next)
+    {
+    }
+    entry->next = *tail;
+    *tail = entry;
 
     rdpPresentArmTimer(state);
     return Success;
